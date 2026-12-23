@@ -51,6 +51,29 @@ li p{color:var(--suave);font-size:.95rem}
 footer{padding:32px 0;font-size:.9rem;color:var(--suave)}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--texto);margin-right:18px}
+section[id]{scroll-margin-top:64px}
+.retrato{display:block;width:180px;height:180px;object-fit:cover;border-radius:50%;margin:20px auto}
+#quem-somos{padding-left:20px;padding-right:20px}
+.trajetoria{list-style:disc;text-align:left;margin:24px 0 0 20px;color:var(--suave)}
+.trajetoria li{background:none;border:0;border-radius:0;padding:0;margin-bottom:8px}
+.trajetoria li::before{content:none}
+.estreito{max-width:640px}
+.consulta{padding:72px 0;text-align:center}
+.consulta p{color:var(--suave)}
+form{display:grid;gap:14px;margin-top:28px;text-align:left}
+label{font-weight:600;font-size:.95rem}
+input{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:400;border:1px solid #c5d0c2;border-radius:8px}
+input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+form small{color:var(--suave);text-align:center}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px;text-align:left}
+.cartoes div{border:1px solid #e0e7de;border-radius:12px;padding:24px}
+.centro .cartoes p{font-size:.95rem}
+.faq{background:var(--claro);padding:72px 0}
+.faq h2{text-align:center;margin-bottom:24px}
+details{background:#fff;border:1px solid #e0e7de;border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:16px 18px}
+details p{padding:0 18px 16px;color:var(--suave)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -67,8 +90,30 @@ footer a{color:var(--texto);margin-right:18px}
     <h1>Sua marca protegida.<br>Seu <em>investimento</em>, inteligente.</h1>
     <p>Registro de marcas e patentes com a segurança jurídica que você precisa e o custo que cabe na realidade do seu negócio.</p>
     <div class="acoes">
-      <a class="btn" href="https://wa.me/5585991360712?text=Ol%C3%A1!%20Quero%20uma%20consulta%20gratuita%20sobre%20o%20registro%20da%20minha%20marca.">Consulta gratuita</a>
+      <a class="btn" href="#consulta">Consulte sua marca grátis</a>
       <a class="btn linha" href="#etapas">Como funciona</a>
+    </div>
+  </section>
+
+  <section class="consulta" id="consulta">
+    <div class="w estreito">
+      <h2>Consulte sua marca grátis</h2>
+      <p>Preencha os três campos e envie pelo WhatsApp. Retornamos com a avaliação de viabilidade, sem compromisso.</p>
+      <form id="form-consulta">
+        <label>Seu nome<input name="nome" autocomplete="name" required></label>
+        <label>Marca que você quer registrar<input name="marca" required></label>
+        <label>Ramo de atividade<input name="ramo" placeholder="Ex.: alimentação, moda, tecnologia" required></label>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+        <small>O site não armazena seus dados: eles só entram na mensagem que você envia.</small>
+      </form>
+    </div>
+  </section>
+
+  <section class="centro w" id="servicos">
+    <h2>O que protegemos</h2>
+    <div class="cartoes">
+      <div><h3>Marcas</h3><p>O nome e o logotipo que identificam seus produtos ou serviços. O registro vale por 10 anos a partir da concessão e pode ser renovado.</p></div>
+      <div><h3>Patentes</h3><p>Invenções e melhorias funcionais em produtos ou processos. Patente de invenção vale 20 anos e modelo de utilidade 15, contados do depósito.</p></div>
     </div>
   </section>
 
@@ -89,6 +134,28 @@ footer a{color:var(--texto);margin-right:18px}
     <p>Não arrisque o que já construiu. Qualquer empresa pode pedir o registro de um nome parecido com o seu enquanto você espera. Uma consulta gratuita pode mudar esse cenário hoje.</p>
   </section>
 
+  <section class="centro w estreito" id="quem-somos">
+    <h2>Quem cuida da sua marca</h2>
+    <img class="retrato" src="cassiano.jpg" alt="Cassiano Andrade" width="180" height="180" loading="lazy">
+    <p>A Oliveira Moreira atua desde 2015 como agente de propriedade industrial. À frente está <strong>Cassiano Andrade</strong>, administrador (CRA-CE 14413) e mestrando em Propriedade Intelectual e Transferência de Tecnologia para a Inovação (PROFNIT/IFCE).</p>
+    <ul class="trajetoria">
+      <li>Gestão do portfólio de patentes, marcas e software da Universidade Estadual do Ceará (UECE).</li>
+      <li>Coordenação de projetos de inovação na Rede de Núcleos de Inovação Tecnológica do Ceará (REDENIT-CE).</li>
+      <li>Consultoria em marcas, patentes e software para pequenas e médias empresas pelo programa SEBRAETEC.</li>
+    </ul>
+  </section>
+
+  <section class="faq" id="perguntas">
+    <div class="w estreito">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Tenho CNPJ. Minha marca já está protegida?</summary><p>Não. O CNPJ e o registro na Junta Comercial protegem o nome empresarial, não a marca. A proteção da marca vem do registro no INPI.</p></details>
+      <details><summary>Pessoa física ou MEI pode registrar marca?</summary><p>Sim, desde que a atividade exercida tenha relação com o que a marca vai identificar. MEI, pessoa física e microempresa costumam ter desconto nas taxas do INPI.</p></details>
+      <details><summary>Quanto tempo leva o registro?</summary><p>Varia conforme a fila do INPI e a existência de oposições ou exigências. Conte com vários meses, podendo passar de um ano. A data do depósito já garante a sua prioridade.</p></details>
+      <details><summary>O que acontece se eu não registrar?</summary><p>Outra pessoa pode registrar um nome igual ou parecido no mesmo ramo, e você pode ser obrigado a trocar de marca.</p></details>
+      <details><summary>Posso divulgar minha invenção antes de pedir a patente?</summary><p>O ideal é não divulgar. A patente exige novidade; fale com um especialista antes de publicar, expor ou vender.</p></details>
+    </div>
+  </section>
+
   <section class="centro final">
     <div class="w">
       <h2>Proteja o que é seu.<br>Agora, pelo preço certo.</h2>
@@ -102,12 +169,20 @@ footer a{color:var(--texto);margin-right:18px}
 </main>
 <footer>
   <div class="w">
-    <span>© Oliveira Moreira — Inovação &amp; Propriedade Intelectual</span>
+    <span>© Oliveira Moreira — Inovação &amp; Propriedade Intelectual<br>CNPJ 23.791.695/0001-72<br>Avenida Dom Luís, 807, 20º e 21º andares<br>Meireles, Fortaleza-CE · CEP 60160-230</span>
     <nav>
       <a href="https://instagram.com/oliveiramoreiraipi">Instagram</a>
       <a href="mailto:contato@oliveiramoreira.com.br">contato@oliveiramoreira.com.br</a>
     </nav>
   </div>
 </footer>
+<script>
+document.getElementById('form-consulta').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = new FormData(e.target);
+  var texto = 'Olá! Quero consultar minha marca.\nNome: ' + d.get('nome') + '\nMarca: ' + d.get('marca') + '\nRamo: ' + d.get('ramo');
+  window.location.href = 'https://wa.me/5585991360712?text=' + encodeURIComponent(texto);
+});
+</script>
 </body>
 </html>
