@@ -13,6 +13,7 @@
 ## O que é pago à parte
 
 - As taxas do INPI, quando houver.
+- Pedido em outra classe (outro grupo de produtos ou serviços).
 - Novo nome depois do protocolo, ação judicial, oposição contra terceiros e acompanhamento depois da concessão.
 
 ## O que não prometemos
