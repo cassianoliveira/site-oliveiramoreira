@@ -75,6 +75,9 @@ form small{color:var(--suave);text-align:center}
 details{background:#fff;border:1px solid #e0e7de;border-radius:10px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600;padding:16px 18px}
 details p{padding:0 18px 16px;color:var(--suave)}
+h1 span{display:inline-block}
+@keyframes sobe{from{opacity:0;transform:translateY(.4em)}}
+@media (prefers-reduced-motion:no-preference){h1 span{animation:sobe .5s cubic-bezier(.2,.7,.2,1) both}h1 span+span{animation-delay:.3s}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -88,7 +91,7 @@ details p{padding:0 18px 16px;color:var(--suave)}
 <main>
   <section class="hero w">
     <div class="rotulo">Cassiano Andrade, agente de propriedade industrial</div>
-    <h1>Registre sua marca, sem cobrança surpresa.</h1>
+    <h1><span>Registre sua marca,</span> <span>sem cobrança surpresa.</span></h1>
     <p>Um honorário só, do pedido até a decisão final, com resposta a oposição, exigência e recurso incluídos. As taxas do INPI são pagas à parte.</p>
     <p>A decisão final é sempre do INPI.</p>
     <div class="acoes">
