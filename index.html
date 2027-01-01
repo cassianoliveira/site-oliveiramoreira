@@ -36,7 +36,7 @@ a:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
 h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.03em;margin:16px 0;text-wrap:balance}
 h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
 .hero p,.centro p{color:var(--suave);max-width:640px;margin:0 auto;font-size:1.1rem}
-.hero p+p,.consulta p+p,.final p+p{margin-top:12px}
+.hero p+p,.final p+p{margin-top:12px}
 .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .etapas{background:var(--claro);padding:72px 0}
 .etapas h2{text-align:center;margin-bottom:36px}
@@ -59,9 +59,13 @@ section[id]{scroll-margin-top:64px}
 .trajetoria li{background:none;border:0;border-radius:0;padding:0;margin-bottom:8px}
 .trajetoria li::before{content:none}
 .estreito{max-width:640px}
-.consulta{padding:72px 0;text-align:center}
-.consulta p{color:var(--suave)}
-form{display:grid;gap:14px;margin-top:28px;text-align:left}
+form{display:grid;gap:12px;max-width:560px;margin:32px auto 16px;text-align:left;scroll-margin-top:88px}
+.linha1{display:flex;gap:12px}
+.linha1 input{flex:1;min-width:0;margin-top:0}
+fieldset{display:grid;gap:12px;border:0;min-width:0}
+[hidden]{display:none!important}
+.saiba{display:inline-block;padding:8px 0;color:var(--verde);font-weight:600}
+@media (max-width:599px){.linha1{flex-direction:column}}
 label{font-weight:600;font-size:.95rem}
 input{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:400;border:1px solid #c5d0c2;border-radius:8px}
 input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
@@ -80,6 +84,7 @@ h1 span{display:inline-block}
 @media (prefers-reduced-motion:no-preference){h1 span{animation:sobe .5s cubic-bezier(.2,.7,.2,1) both}h1 span+span{animation-delay:.3s}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oliveiramoreira.com.br/#om", "name": "Oliveira Moreira | Inovação & Propriedade Intelectual", "url": "https://oliveiramoreira.com.br/", "image": "https://oliveiramoreira.com.br/cassiano.jpg", "description": "Registro de marcas e patentes no INPI com honorário único, do pedido até a decisão final.", "telephone": "+55 85 99136-0712", "email": "contato@oliveiramoreira.com.br", "taxID": "23.791.695/0001-72", "foundingDate": "2015", "address": {"@type": "PostalAddress", "streetAddress": "Avenida Dom Luís, 807, 20º e 21º andares", "addressLocality": "Fortaleza", "addressRegion": "CE", "postalCode": "60160-230", "addressCountry": "BR"}, "areaServed": {"@type": "Country", "name": "Brasil"}, "founder": {"@type": "Person", "name": "Cassiano Andrade", "jobTitle": "Agente de propriedade industrial"}, "sameAs": ["https://instagram.com/oliveiramoreira.com.br"]}</script>
 </head>
 <body>
 <header>
@@ -94,25 +99,20 @@ h1 span{display:inline-block}
     <h1><span>Registre sua marca,</span> <span>sem cobrança surpresa.</span></h1>
     <p>Um honorário só, do pedido até a decisão final, com resposta a oposição, exigência e recurso incluídos. As taxas do INPI são pagas à parte.</p>
     <p>A decisão final é sempre do INPI.</p>
-    <div class="acoes">
-      <a class="btn" href="#consulta">Busca preliminar gratuita</a>
-      <a class="btn linha" href="#etapas">Como funciona</a>
-    </div>
-  </section>
-
-  <section class="consulta" id="consulta">
-    <div class="w estreito">
-      <h2>Busca preliminar gratuita</h2>
-      <p>Mande o nome da sua marca. Consultamos o INPI e dizemos o valor antes de você contratar. A busca preliminar e o orçamento são gratuitos e sem compromisso.</p>
-      <p>Preencha os três campos e envie pelo WhatsApp.</p>
-      <form id="form-consulta">
+    <form id="consulta">
+      <label for="marca">Qual marca você quer registrar?</label>
+      <div class="linha1">
+        <input id="marca" name="marca" autocomplete="off" required>
+        <button class="btn" type="submit" id="passo1" hidden>Pedir busca gratuita</button>
+      </div>
+      <fieldset id="passo2">
         <label>Seu nome<input name="nome" autocomplete="name" required></label>
-        <label>Marca que você quer registrar<input name="marca" required></label>
         <label>Ramo de atividade<input name="ramo" placeholder="Ex.: alimentação, moda, tecnologia" required></label>
         <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-        <small>O site não armazena seus dados: eles só entram na mensagem que você envia.</small>
-      </form>
-    </div>
+      </fieldset>
+      <small>Consultamos o INPI e dizemos o valor antes de você contratar, sem compromisso. O site não armazena seus dados: eles só entram na mensagem que você envia.</small>
+    </form>
+    <p><a class="saiba" href="#etapas">Como funciona</a></p>
   </section>
 
   <section class="centro w" id="servicos">
@@ -181,14 +181,24 @@ h1 span{display:inline-block}
   <div class="w">
     <span>© Oliveira Moreira | Inovação &amp; Propriedade Intelectual<br>CNPJ 23.791.695/0001-72<br>Avenida Dom Luís, 807, 20º e 21º andares<br>Meireles, Fortaleza-CE · CEP 60160-230</span>
     <nav>
+      <a href="/registro-de-marca-fortaleza/">Registro de marca em Fortaleza</a>
+      <a href="/quanto-custa-registrar-marca/">Quanto custa registrar</a>
       <a href="https://instagram.com/oliveiramoreira.com.br">Instagram</a>
       <a href="mailto:contato@oliveiramoreira.com.br">contato@oliveiramoreira.com.br</a>
     </nav>
   </div>
 </footer>
 <script>
-document.getElementById('form-consulta').addEventListener('submit', function (e) {
+var form = document.getElementById('consulta'), passo1 = document.getElementById('passo1'), passo2 = document.getElementById('passo2');
+// primeiro só a marca; nome e ramo aparecem depois (sem script, os três campos ficam visíveis)
+passo1.hidden = false; passo2.hidden = passo2.disabled = true;
+form.addEventListener('submit', function (e) {
   e.preventDefault();
+  if (passo2.hidden) {
+    passo1.hidden = true; passo2.hidden = passo2.disabled = false;
+    passo2.querySelector('input').focus();
+    return;
+  }
   var d = new FormData(e.target);
   var texto = 'Olá! Quero consultar minha marca.\nNome: ' + d.get('nome') + '\nMarca: ' + d.get('marca') + '\nRamo: ' + d.get('ramo');
   window.location.href = 'https://wa.me/5585991360712?text=' + encodeURIComponent(texto);
