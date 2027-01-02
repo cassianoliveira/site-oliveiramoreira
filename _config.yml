@@ -1,0 +1,5 @@
+# Arquivos de trabalho que não devem ser publicados no site.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - ferramentas
