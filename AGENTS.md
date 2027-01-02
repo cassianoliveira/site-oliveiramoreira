@@ -44,7 +44,7 @@ O Cassiano pode mudar o papel em uma tarefa.
 ## Decisões já tomadas
 
 - O valor do honorário não aparece no site.
-- Os valores das taxas do INPI também não aparecem. O site leva à página de custos do INPI.
+- Das taxas do INPI, só aparece o valor inicial, na abertura da página de custos, com a data da conferência e o link oficial. Para as demais, o site leva à página de custos do INPI.
 - Só a busca preliminar e o orçamento são gratuitos. Para quem recebeu oposição, a análise inicial também é.
 - A campanha "Estudo de Viabilidade" acabou. Não volte a citá-la.
 - Use "do pedido até a decisão final" e "agente de propriedade industrial".
