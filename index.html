@@ -104,18 +104,19 @@ h1 span{display:inline-block}
     <h1><span>Registre sua marca,</span> <span>sem cobrança surpresa.</span></h1>
     <p>Um honorário só, do pedido até a decisão final, com resposta a oposição, exigência e recurso incluídos. As taxas do INPI são pagas à parte.</p>
     <p>A decisão final é sempre do INPI.</p>
+    <noscript><style>#consulta{display:none!important}</style><div class="acoes"><a class="btn" href="https://wa.me/5585991360712?text=Ol%C3%A1!%20Quero%20solicitar%20a%20busca%20preliminar%20gratuita%20da%20minha%20marca%20e%20receber%20o%20or%C3%A7amento.">Pedir busca pelo WhatsApp</a></div></noscript>
     <form id="consulta">
       <label for="marca">Qual marca você quer registrar?</label>
       <div class="linha1">
-        <input id="marca" name="marca" autocomplete="off" required>
+        <input id="marca" name="marca" autocomplete="off" required aria-describedby="aviso-consulta">
         <button class="btn" type="submit" id="passo1" hidden>Pedir busca gratuita</button>
       </div>
       <fieldset id="passo2">
-        <label>Seu nome<input name="nome" autocomplete="name" required></label>
-        <label>Ramo de atividade<input name="ramo" placeholder="Ex.: alimentação, moda, tecnologia" required></label>
+        <label>Seu nome<input name="nome" autocomplete="name" required aria-describedby="aviso-consulta"></label>
+        <label>Ramo de atividade<input name="ramo" placeholder="Ex.: alimentação, moda, tecnologia" required aria-describedby="aviso-consulta"></label>
         <button class="btn" type="submit">Enviar pelo WhatsApp</button>
       </fieldset>
-      <small>Consultamos o INPI e dizemos o valor antes de você contratar, sem compromisso. O site não armazena seus dados: eles só entram na mensagem que você envia.</small>
+      <small id="aviso-consulta">Consultamos o INPI e dizemos o valor antes de você contratar, sem compromisso. O site não armazena seus dados: eles só entram na mensagem que você envia.</small>
     </form>
     <p><a class="saiba" href="#etapas">Como funciona</a></p>
   </section>
@@ -217,17 +218,27 @@ h1 span{display:inline-block}
 </footer>
 <script>
 var form = document.getElementById('consulta'), passo1 = document.getElementById('passo1'), passo2 = document.getElementById('passo2');
-// primeiro só a marca; nome e ramo aparecem depois (sem script, os três campos ficam visíveis)
+// primeiro só a marca; nome e ramo aparecem depois (sem script, o formulário dá lugar a um link do WhatsApp)
 passo1.hidden = false; passo2.hidden = passo2.disabled = true;
+var avisos = { marca: 'Informe o nome da sua marca.', nome: 'Informe o seu nome.', ramo: 'Informe o seu ramo de atividade.' };
+form.addEventListener('input', function (e) { e.target.setCustomValidity(''); });
 form.addEventListener('submit', function (e) {
   e.preventDefault();
+  // o navegador já barra campo vazio; aqui barra o que só tem espaços
+  for (var nome in avisos) {
+    var campo = form.elements[nome];
+    if (campo.matches(':disabled') || campo.value.trim()) continue;
+    campo.setCustomValidity(avisos[nome]);
+    campo.reportValidity();
+    return;
+  }
   if (passo2.hidden) {
     passo1.hidden = true; passo2.hidden = passo2.disabled = false;
     passo2.querySelector('input').focus();
     return;
   }
   var d = new FormData(e.target);
-  var texto = 'Olá! Quero consultar minha marca.\nNome: ' + d.get('nome') + '\nMarca: ' + d.get('marca') + '\nRamo: ' + d.get('ramo');
+  var texto = 'Olá! Quero consultar minha marca.\nNome: ' + d.get('nome').trim() + '\nMarca: ' + d.get('marca').trim() + '\nRamo: ' + d.get('ramo').trim();
   window.location.href = 'https://wa.me/5585991360712?text=' + encodeURIComponent(texto);
 });
 </script>
